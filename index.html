@@ -39,6 +39,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .hint{font-size:12px;opacity:.55;margin-top:10px}
 @media (prefers-reduced-motion:reduce){.leaf,.book{transition-duration:.01s}.leaf.moving .shade{animation:none}}
 </style></head><body>
+<canvas id="snow" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
 <h1>AŞKIN <b>KRALİÇESİ</b></h1>
 <div class="sub">Sheraton Ankara · Yılbaşı karşılama kitapçığı</div>
 <div class="stage" id="stage"><div class="book" id="book"><svg id="rib" class="rib" overflow="visible"></svg></div></div>
@@ -77,4 +78,12 @@ let sx=null;addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:tr
 addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(st+(dx<0?1:-1));sx=null});
 addEventListener('resize',size);size();
 }
+
+{const c=document.getElementById('snow'),x=c.getContext('2d');let w,h,F=[];
+const rs=()=>{const d=devicePixelRatio||1;w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+const n=Math.round(Math.min(90,w*h/14000));
+for(let i=0;i<n;i++)F.push({x:Math.random()*w,y:Math.random()*h,r:.8+Math.random()*2.2,s:.25+Math.random()*.7,d:Math.random()*6.28,o:.35+Math.random()*.5});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function t(){x.clearRect(0,0,w,h);for(const f of F){if(!still){f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.35;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}}
+x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle='rgba(255,255,255,'+f.o+')';x.fill()}if(!still)requestAnimationFrame(t)}t()}
 </script></body></html>
