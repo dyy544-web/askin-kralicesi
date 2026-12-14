@@ -41,7 +41,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 <div class="stage" id="stage"><div id="book"></div><svg id="rib" aria-hidden="true"></svg></div>
 <div class="nav"><button id="prev" aria-label="Önceki sayfa">‹ Geri</button><div class="dots" id="dots"></div><button id="next" aria-label="Sonraki sayfa">İleri ›</button></div>
 <div class="hint">Sayfanın köşesinden tutup çevirebilir, tıklayabilir ya da ok tuşlarını kullanabilirsiniz</div>
-<script src="page-flip.js"></script>
+<script src="page-flip.js?v=4"></script>
 <script>
 {
 const P=["s1.jpg", "s2.jpg", "s3.jpg", "s4.jpg", "s5.jpg", "s6.jpg"],R=1.352;
@@ -51,7 +51,7 @@ function fit(){const vh=(window.visualViewport?visualViewport.height:innerHeight
 const land=vw>vh*.95;const pw=Math.min(vh/R,land?vw/2:vw);stage.style.width=(land?2*pw:pw)+'px';
 document.documentElement.style.setProperty('--bw',Math.max(2,pw*.011)+'px');return pw}
 let pw=fit();const isLand=innerWidth-24>((window.visualViewport?visualViewport.height:innerHeight)-200)*.95;
-const pf=new St.PageFlip(book,{width:Math.round(pw),height:Math.round(pw*R),size:'stretch',minWidth:isLand?120:Math.round(pw*.55),maxWidth:1400,minHeight:isLand?162:Math.round(pw*.55*R),maxHeight:1900,showCover:true,maxShadowOpacity:.6,flippingTime:1000,drawShadow:true,usePortrait:true,mobileScrollSupport:false,autoSize:true,showPageCorners:true});
+const pf=new St.PageFlip(book,{width:Math.round(pw),height:Math.round(pw*R),size:'stretch',minWidth:isLand?120:Math.round(pw*.55),maxWidth:1400,minHeight:isLand?162:Math.round(pw*.55*R),maxHeight:1900,showCover:true,maxShadowOpacity:.85,flippingTime:1500,drawShadow:true,usePortrait:true,mobileScrollSupport:false,autoSize:true,showPageCorners:true});
 pf.loadFromHTML(book.querySelectorAll('.page'));
 const N=P.length;
 function stops(){return pf.getOrientation()=='portrait'?P.map((_,i)=>i):[0,1,3,N-1]}
@@ -82,8 +82,8 @@ if(dots.children.length!=n)dots.innerHTML=stops().map((p,i)=>'<i data-p="'+p+'" 
 dots.addEventListener('click',e=>{const p=e.target.dataset&&e.target.dataset.p;if(p!=null)pf.flip(+p)});
 pf.on('flip',drawRib);pf.on('changeOrientation',()=>{dots.innerHTML='';drawRib()});
 pf.on('changeState',e=>{if(e.data=='flipping'||e.data=='user_fold'){if(cur()==0)rib.style.opacity=0}else drawRib()});
-document.getElementById('prev').onclick=()=>pf.flipPrev();document.getElementById('next').onclick=()=>pf.flipNext();
-addEventListener('keydown',e=>{if(e.key=='ArrowRight')pf.flipNext();if(e.key=='ArrowLeft')pf.flipPrev()});
+document.getElementById('prev').onclick=()=>pf.flipPrev('bottom');document.getElementById('next').onclick=()=>pf.flipNext('bottom');
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')pf.flipNext('bottom');if(e.key=='ArrowLeft')pf.flipPrev('bottom')});
 addEventListener('resize',()=>{fit();setTimeout(drawRib,60)});
 setTimeout(drawRib,50);
 }
