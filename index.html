@@ -48,14 +48,14 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 <script>
 {
 const P=["s1.jpg", "s2.jpg", "s3.jpg", "s4.jpg", "s5.jpg", "s6.jpg"];
-const leaves=[[-1,0],[1,2],[3,4],[5,-1]];const A=1,B=3;
+const leaves=[[0,1],[2,3],[4,5]];
 const book=document.getElementById('book'),stage=document.getElementById('stage'),dots=document.getElementById('dots');
-let st=1;const N=leaves.length;
-const face=(c,k)=>'<div class="face '+c+'"><div class="gl"></div><div class="tl"></div>'+(k<0?'':'<img alt="" src="'+P[k]+'">')+'<div class="sh2"></div><div class="shade"></div></div>';
+let st=0;const N=leaves.length;
+const face=(c,k)=>'<div class="face '+c+'"><div class="gl"></div><div class="tl"></div><img alt="" src="'+P[k]+'"><div class="sh2"></div><div class="shade"></div></div>';
 const els=leaves.map((l,i)=>{const d=document.createElement('div');d.className='leaf';
 d.innerHTML=''+face('front',l[0])+face('back',l[1])+'';
-d.addEventListener('click',e=>{e.stopPropagation();go(d.classList.contains('flip')?i:i+1)});book.appendChild(d);return d});
-for(let i=A;i<=B;i++){const b=document.createElement('i');b.title='Açılım '+i;b.onclick=()=>go(i);dots.appendChild(b)}
+d.addEventListener('click',()=>go(d.classList.contains('flip')?i:i+1));book.appendChild(d);return d});
+for(let i=0;i<=N;i++){const b=document.createElement('i');b.title='Açılım '+(i+1);b.onclick=()=>go(i);dots.appendChild(b)}
 let W=0;
 function drawRib(h){const R='#7a1426',R2='#9e1f36',ys=[0,1,2,3,4].map(k=>h*(.18+.64*k/4));const sc=h/780;
 let g=ys.slice(0,-1).map((y,k)=>'<rect x="'+(-5*sc)+'" y="'+(y+4*sc)+'" width="'+(10*sc)+'" height="'+(ys[k+1]-y-8*sc)+'" rx="'+(4*sc)+'" fill="'+R+'"/>').join('')+ys.map(y=>'<circle cx="0" cy="'+y+'" r="'+(4.5*sc)+'" fill="#160406"/>').join('');
@@ -64,11 +64,11 @@ document.getElementById('rib').innerHTML=g}
 function size(){const vh=(window.visualViewport?visualViewport.height:innerHeight)-195,vw=innerWidth-24;let h=Math.min(vh,vw/2*1.352);W=h/1.352;book.style.setProperty('--bw',Math.max(2,W*.011)+'px');drawRib(h);
 stage.style.width=book.style.width=2*W+'px';stage.style.height=book.style.height=h+'px';render()}
 function render(){els.forEach((e,i)=>{const f=i<st;e.classList.toggle('flip',f);e.style.zIndex=f?i+1:N*2-i});
-
-document.getElementById('bow').style.opacity=0;
-document.getElementById('prev').disabled=st==A;document.getElementById('next').disabled=st==B;
-[...dots.children].forEach((d,i)=>d.classList.toggle('on',i+A==st))}
-function go(n){n=Math.max(A,Math.min(B,n));if(n==st)return;els.forEach(e=>e.classList.remove("moving"));const dir=n>st?1:-1;
+book.style.transform='translateX('+(st==0?-W/2:st==N?W/2:0)+'px)';
+document.getElementById('bow').style.opacity=st==0?1:0;
+document.getElementById('prev').disabled=st==0;document.getElementById('next').disabled=st==N;
+[...dots.children].forEach((d,i)=>d.classList.toggle('on',i==st))}
+function go(n){n=Math.max(0,Math.min(N,n));if(n==st)return;els.forEach(e=>e.classList.remove("moving"));const dir=n>st?1:-1;
 while(st!=n){const e=els[dir>0?st:st-1];e.classList.remove('moving');void e.offsetWidth;e.classList.add('moving');
 if(dir>0)e.style.zIndex=N*3;st+=dir}
 render();els.forEach(e=>{if(e.classList.contains('moving'))e.style.zIndex=N*3});setTimeout(render,1150)}
